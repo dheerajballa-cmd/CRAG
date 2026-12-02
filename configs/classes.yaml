@@ -1,0 +1,129 @@
+# Class Configuration for CRAG-MAIDS
+# 
+# Defines which attack classes are used from each dataset.
+# Classes with insufficient samples for balanced splits are dropped.
+
+bot_iot:
+  # NF-BoT-IoT-v3: 4 classes (dropped Theft with 1,615 flows)
+  classes:
+    - Benign          # 51,989 flows
+    - DDoS            # 7,150,882 flows
+    - DoS             # 8,034,190 flows
+    - Reconnaissance  # 1,695,132 flows
+  
+  dropped:
+    - Theft: "1,615 flows - insufficient for balanced sampling (need 2,000)"
+  
+  # Sampling quotas per class
+  build_per_class: 1250
+  val_per_class: 250
+  test_per_class: 500
+  total_per_class: 2000
+  
+  # Constraints
+  min_class_size: 51989  # Benign is the limiting class
+
+
+ton_iot:
+  # NF-ToN-IoT-v3: 9 classes (dropped Ransomware with 3,971 flows)
+  # Note: mitm has only 6,013 flows, below our quota of 890 per class
+  # However, the task plan specifies dropping only Ransomware
+  # We'll handle mitm as the minimum constraint
+  classes:
+    - Benign          # 16,792,214 flows
+    - scanning        # 1,358,977 flows (lowercase in data)
+    - ddos            # 4,141,256 flows (lowercase in data)
+    - Backdoor        # 203,384 flows
+    - dos             # 203,456 flows (lowercase in data)
+    - injection       # 381,777 flows
+    - password        # 1,594,777 flows
+    - xss             # 2,834,435 flows
+    - mitm            # 6,013 flows - MINIMUM (limits quota)
+  
+  dropped:
+    - ransomware: "3,971 flows - insufficient for balanced sampling"
+  
+  # Sampling quotas per class (adjusted for mitm constraint)
+  # Original plan: 560/110/220 = 890 per class
+  # Actual: limited by mitm with 6,013 flows
+  # We'll use the planned quotas but need to verify mitm has enough
+  build_per_class: 560
+  val_per_class: 110
+  test_per_class: 220
+  total_per_class: 890
+  
+  # Constraints
+  min_class_size: 6013  # mitm is the limiting class
+
+
+# Protocol number to name mapping for text representation
+protocol_map:
+  1: ICMP
+  6: TCP
+  17: UDP
+  47: GRE
+  50: ESP
+  51: AH
+  58: ICMPv6
+  
+# Common service ports for one-hot encoding
+service_ports:
+  - 21    # FTP
+  - 22    # SSH
+  - 23    # Telnet
+  - 53    # DNS
+  - 80    # HTTP
+  - 443   # HTTPS
+  - 1883  # MQTT
+  - 8080  # HTTP-Alt
+
+# Port range buckets for ports not in service_ports
+port_ranges:
+  low: [1, 1023]        # Well-known ports
+  registered: [1024, 49151]  # Registered ports
+  dynamic: [49152, 65535]    # Dynamic/private ports
+
+# TCP flag bits (8 bits)
+tcp_flags:
+  - FIN  # 0x01
+  - SYN  # 0x02
+  - RST  # 0x04
+  - PSH  # 0x08
+  - ACK  # 0x10
+  - URG  # 0x20
+  - ECE  # 0x40
+  - CWR  # 0x80
+
+# Random seed for reproducible splits
+seed: 42
+
+# Feature groups (for documentation)
+feature_groups:
+  identifiers:
+    - IPV4_SRC_ADDR
+    - IPV4_DST_ADDR
+    - L4_DST_PORT
+    - PROTOCOL
+  
+  volume:
+    - IN_BYTES
+    - OUT_BYTES
+    - IN_PKTS
+    - OUT_PKTS
+  
+  timing:
+    - FLOW_DURATION_MILLISECONDS
+    - SRC_TO_DST_IAT_AVG
+    - DST_TO_SRC_IAT_AVG
+  
+  throughput:
+    - SRC_TO_DST_AVG_THROUGHPUT
+    - DST_TO_SRC_AVG_THROUGHPUT
+  
+  tcp_flags:
+    - TCP_FLAGS
+
+# Never use as features (only for time-ordering)
+excluded_features:
+  - FLOW_START_MILLISECONDS
+  - FLOW_END_MILLISECONDS

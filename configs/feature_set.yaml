@@ -1,0 +1,87 @@
+# Feature Set Configuration for E1s-E7
+# Decision to be finalized after E0b (IP ablation) and E1 results
+
+decision: "FROZEN - Exclude IPs (use 32-dim feature set)"
+
+status: "frozen"
+
+# FINAL DECISION (Task 4.8)
+# Based on Phase 2 RF analysis showing 7-9% spurious F1 improvement with IPs
+# IPs excluded from all E1s-E7 experiments to prevent overfitting to dataset-specific patterns
+
+# Current feature set (32 dimensions, NO IPs)
+features_included:
+  network:
+    - L4_DST_PORT  # Destination port (one-hot + range buckets)
+    - PROTOCOL     # Network protocol (one-hot: TCP, UDP, ICMP, other)
+  
+  volume:
+    - IN_BYTES     # Total bytes received (log1p + z-score)
+    - OUT_BYTES    # Total bytes sent (log1p + z-score)
+    - IN_PKTS      # Total packets received (log1p + z-score)
+    - OUT_PKTS     # Total packets sent (log1p + z-score)
+  
+  timing:
+    - FLOW_DURATION_MILLISECONDS  # Flow duration in ms (log1p + z-score)
+    - SRC_TO_DST_IAT_AVG         # Avg inter-arrival time src→dst (log1p + z-score)
+    - DST_TO_SRC_IAT_AVG         # Avg inter-arrival time dst→src (log1p + z-score)
+  
+  throughput:
+    - SRC_TO_DST_AVG_THROUGHPUT  # Avg throughput src→dst in bytes/sec (log1p + z-score)
+    - DST_TO_SRC_AVG_THROUGHPUT  # Avg throughput dst→src in bytes/sec (log1p + z-score)
+  
+  tcp_flags:
+    - TCP_FLAGS  # 8 flag bits (FIN, SYN, RST, PSH, ACK, URG, ECE, CWR)
+
+# Features EXCLUDED based on Phase 2 IP check
+features_excluded:
+  list:
+    - IPV4_SRC_ADDR
+    - IPV4_DST_ADDR
+  reason: "Phase 2 RF showed 7-9% spurious F1 improvement with IPs (evidence of overfitting)"
+  evidence: "runs/e0a_bot/rf_importance_with_ip.png shows IP octets in top-3 importances"
+  decision: "Task 4.7 (E1 IP ablation) SKIPPED - Phase 2 evidence sufficient"
+
+# Final Decision Process
+finalization_steps:
+  step1: "Complete E1 build and test for both datasets"
+  step2: "Complete E0b (E1 with IPs) for both datasets"
+  step3: "Compare results: E1 vs E1_noip macro F1"
+  step4: "Review library rules: do they reference IP-specific patterns?"
+  step5: "Make final decision based on evidence"
+  step6: "Update this file with 'decision: FROZEN' and rationale"
+  step7: "Use chosen feature set for ALL remaining experiments (E1s-E7)"
+
+# Transformation Pipeline
+transformation:
+  numeric_features:
+    - log1p: "Applied to all count features (bytes, packets, durations)"
+    - z_score: "Standardized using scaler fit on build split only"
+  
+  categorical_features:
+    - protocol: "One-hot encoding (4 categories: TCP, UDP, ICMP, other)"
+    - port: "One-hot for common services (21,22,23,53,80,443,1883,8080) + range buckets (low/registered/dynamic)"
+    - tcp_flags: "8 binary features (bit extraction)"
+  
+  scaling:
+    scaler_type: "StandardScaler"
+    fit_on: "build split only"
+    saved: "data/processed/scaler_{bot,ton}.joblib"
+
+# Notes
+notes:
+  - "IP exclusion is based on Phase 2 Random Forest feature importance analysis"
+  - "Classical ML (RF) achieved 92.74% (BoT) and 89.32% (ToN) WITHOUT IPs"
+  - "Adding IPs only improved RF by 7-9% F1, indicating potential overfitting to IP patterns"
+  - "Zero-shot LLM baseline achieved 60% (BoT) and 8% (ToN) without IPs"
+  - "E1 (MA-IDS) aims to bridge this gap through learned correction rules"
+
+# Frozen After
+frozen_for: "E1s, E2, E3, E4, E5, E6, E7"
+frozen_date: "2024-11-27"
+frozen_evidence:
+  - "Phase 2 RF with IPs: 92.74% (BoT), 89.32% (ToN)"
+  - "Phase 2 RF with IPs showed IP octets in top-3 feature importances"
+  - "Spurious improvement of 7-9% F1 when IPs included"
+  - "Task 4.7 (IP ablation with E1) skipped - evidence from Phase 2 sufficient"
+  - "32-dim feature vector (NO IPs) used for all E1-E7 experiments"

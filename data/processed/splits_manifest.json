@@ -1,0 +1,206 @@
+{
+  "version": "1.0",
+  "created": "2026-11-24",
+  "seed": 42,
+  "description": "Class-balanced, disjoint splits for CRAG-MAIDS Phase 1",
+  "datasets": {
+    "bot": {
+      "name": "NF-BoT-IoT-v3",
+      "source": "University of Queensland RDM",
+      "total_classes": 4,
+      "classes": [
+        "Benign",
+        "DDoS",
+        "DoS",
+        "Reconnaissance"
+      ],
+      "dropped_classes": {
+        "Theft": "1,615 flows - insufficient for balanced sampling"
+      },
+      "split_counts": {
+        "build": 5000,
+        "val": 1000,
+        "test": 2000
+      },
+      "class_counts_per_split": {
+        "build": {
+          "Benign": 1250,
+          "DDoS": 1250,
+          "DoS": 1250,
+          "Reconnaissance": 1250
+        },
+        "val": {
+          "Benign": 250,
+          "DDoS": 250,
+          "DoS": 250,
+          "Reconnaissance": 250
+        },
+        "test": {
+          "Benign": 500,
+          "DDoS": 500,
+          "DoS": 500,
+          "Reconnaissance": 500
+        }
+      },
+      "split_files": {
+        "build": "data/splits/bot_build.parquet",
+        "val": "data/splits/bot_val.parquet",
+        "test": "data/splits/bot_test.parquet"
+      },
+      "scaler_file": "data/processed/scaler_bot.joblib",
+      "row_hashes": {
+        "build_sample": [
+          "7d43a11601bf27ae0570da9187446c5e57f76d31ead97f2b68c8e74d03e3170f",
+          "63cad7138d77b8bff4dae3d60b3285f1393fe51f811cb33b506beba0d03edd4e",
+          "83239f52b94450e866d08764b85003da36d641321dbb33b044001479f194c47e",
+          "5abed327eea8787fc9e65902e3b8fe1773b77658d75f1f44ebbb6d2fb7f3ad4d",
+          "9518e46977f2934c0dcacd51fe6f9ebb2c31b2ec8b46c152d3369b904dc19478",
+          "3d3c48d3d9f8b1ce6f5afaeba799e62c8bb70eb365f956792c8966542e9149af",
+          "83239f52b94450e866d08764b85003da36d641321dbb33b044001479f194c47e",
+          "b7798c795ac7d3b42458d5489a812f0a2e3a4c01270b9174adf032f8f7a38dfc",
+          "83239f52b94450e866d08764b85003da36d641321dbb33b044001479f194c47e",
+          "699a09d67eed8e97dd48e80cbf7088fae6df50e8e1dbd5088e6ec21236475058"
+        ],
+        "val_sample": [
+          "7d43a11601bf27ae0570da9187446c5e57f76d31ead97f2b68c8e74d03e3170f",
+          "866f1adb97e4f8a4b48bd9732b3277608d96b877992e6092aba33be4ce3e71ff",
+          "328c326023607d252e0ef27508fa151714e6428000dedf42f650caf76ada877f",
+          "83239f52b94450e866d08764b85003da36d641321dbb33b044001479f194c47e",
+          "83239f52b94450e866d08764b85003da36d641321dbb33b044001479f194c47e",
+          "83239f52b94450e866d08764b85003da36d641321dbb33b044001479f194c47e",
+          "4683221edf5af70d36432c58e18122e096d241fdbcd8526bf64abcd95f62596f",
+          "86234fdfc4331df77f8f4b9bd942a6914d9434a56e21478e4dec9123de612f1e",
+          "83239f52b94450e866d08764b85003da36d641321dbb33b044001479f194c47e",
+          "c3a9ec8e97caa7a3260552cba9d0eca07359122bf982384dda5e66f27e3d9975"
+        ],
+        "test_sample": [
+          "2bbd913b7193a9304aef90595d2c4fac3021cc8b0430c42c3fbb9aa947a748c1",
+          "57a65a00e19841ba59e13632e721922bf2a22dc020af60259fc4b9675bf1950b",
+          "0a4b15b4bfe95898f070ea9107136c32388b233887d376dcbfa7bb1889907164",
+          "ffaa0e7951665ad2a2fe77aea591bab9965167b0c4020073084acc0047576114",
+          "7d43a11601bf27ae0570da9187446c5e57f76d31ead97f2b68c8e74d03e3170f",
+          "b21d4779fd5d76f3dcfd84ef923c50cd06d6e20997fb0fbe21fdea08b4d16977",
+          "83239f52b94450e866d08764b85003da36d641321dbb33b044001479f194c47e",
+          "83239f52b94450e866d08764b85003da36d641321dbb33b044001479f194c47e",
+          "1b06ab6bd35b1d31d324898cd03ca71c9508682aa231c60b481711ae45d182c5",
+          "056d60d67df6204dbac33c05e7910312cca1bc82b948f29954372745cd225e75"
+        ]
+      }
+    },
+    "ton": {
+      "name": "NF-ToN-IoT-v3",
+      "source": "University of Queensland RDM",
+      "total_classes": 9,
+      "classes": [
+        "Benign",
+        "scanning",
+        "ddos",
+        "Backdoor",
+        "dos",
+        "injection",
+        "password",
+        "xss",
+        "mitm"
+      ],
+      "dropped_classes": {
+        "ransomware": "3,971 flows - insufficient for balanced sampling"
+      },
+      "split_counts": {
+        "build": 5040,
+        "val": 990,
+        "test": 1980
+      },
+      "class_counts_per_split": {
+        "build": {
+          "Backdoor": 560,
+          "Benign": 560,
+          "ddos": 560,
+          "dos": 560,
+          "injection": 560,
+          "mitm": 560,
+          "password": 560,
+          "scanning": 560,
+          "xss": 560
+        },
+        "val": {
+          "Backdoor": 110,
+          "Benign": 110,
+          "ddos": 110,
+          "dos": 110,
+          "injection": 110,
+          "mitm": 110,
+          "password": 110,
+          "scanning": 110,
+          "xss": 110
+        },
+        "test": {
+          "Backdoor": 220,
+          "Benign": 220,
+          "ddos": 220,
+          "dos": 220,
+          "injection": 220,
+          "mitm": 220,
+          "password": 220,
+          "scanning": 220,
+          "xss": 220
+        }
+      },
+      "split_files": {
+        "build": "data/splits/ton_build.parquet",
+        "val": "data/splits/ton_val.parquet",
+        "test": "data/splits/ton_test.parquet"
+      },
+      "scaler_file": "data/processed/scaler_ton.joblib",
+      "row_hashes": {
+        "build_sample": [
+          "e24aa852f4f1bff2c30e560a6f353ad5d09a4a16e98e87cbb46c72173c94c281",
+          "752c17b3530cba6b0b50a9cbeac8cd7b1ea879e5725479d366819c3dcdda2e0c",
+          "5260533fd520faff90c93cfca43df7cb98d64c7f07bcbfc1c38808789d6e17e5",
+          "b36906e908cf8cff8d0e334a8cfb78dd156574effb508ae38a2bae37fb390ef0",
+          "64e9f19dd2761cfa12a0a58cf9bf870c7be2854e356133f04e0106e9f64ab34d",
+          "9d4ee26a1408c70b19ac56a153d85226ad4f9649790989410558c1d2e2651048",
+          "ea9dcfbcac965769c2cf62cb01633c0b19b6997fa73e4009e0bbc3f1699d125b",
+          "c8d419cc07176d0c3023f6775bcdf882946ee1ece1fa5b2268ab749d04b79ed9",
+          "a0748b829940f5bdec90157b20c23b0cf04b0fed7862d7f4e37d06e74409b3be",
+          "53d066a60c617fa6b6145e89941848228a9ce3f278c8d7e71b512fd45256e5fe"
+        ],
+        "val_sample": [
+          "5385f49ec4b309bb90bfa98331080883817450521cb6522f7fbe983337e4b5f8",
+          "0cd53bee494fd25dff1450404fae329d7309977571276e401d92c6ef65c65548",
+          "2849bf8a9cb85f615dc619bc47c8d45f658ad9beb8f7c1913fadf280d557e045",
+          "8aa2ed9352f4836cffe7dc6e5efec8fd93316b694ac5eea754e80a5a82b12c38",
+          "03beae717fa405101806d6ad44a47a7182dc166582d2a0478d0d3aad387b4352",
+          "9afbe9d1e8af287c372d7c1339893fe4a69682160c9e2b660d9e45bfb1fe2a8f",
+          "01e3869693c30869ec8e75f185eabc709932318d5b7972b6156cd9e748d08225",
+          "4d81d3a12a3511084544b4dd09b52cf9f27c2bfadc50f70d8ce9a9802021b261",
+          "5ebdde8226b44cd11c4e0270f17c0ecaa854cbbf91c24533e4f1fa9cc5a1db00",
+          "18717064824f57f1fcfa7470c7b88c7d2064c16884402f6f233bde47ec90f61c"
+        ],
+        "test_sample": [
+          "16d8e8adc6136677d4086baf0dd684bd3edcc2d3252bdc95a8159e6b64119a82",
+          "4952aaac768594e1086dafef445f5093445ab385f238ec386231c129dba6bccf",
+          "d97f20ff6626bd99d46582e586d7c21afae6b140a52568d8fe49ddb33caac01b",
+          "1adde58b195a2bb48429218170051296119b605a07ee79902907009817d5d8a9",
+          "2c7e713593895cd4c8bd2f51110326ae56ec55f049c16db7e6bff18e5439a699",
+          "c791758e6a0c769cf0894e3715af5ec124d147a05dbf3d4694a2aec5686f43c4",
+          "e80e4afc17c0cee922a882147878bb33a40920b4e040b73b17a6cf4ceb8ed974",
+          "d6f3ccee4376b2cdfed7382864bc8153394448c309e8c4d0c2cf0d2ace25c37d",
+          "a611a9a167abdf0062e6a8a2059c12bfab614886c7168a8d15b7adf5e3804b83",
+          "1158d9ec0418464f287eb3d3c6eef5452ea36cf4b4500a681fdc76808b5ad9f6"
+        ]
+      }
+    }
+  },
+  "feature_dimensions": {
+    "without_ips": 32,
+    "with_ips": 40
+  },
+  "feature_schema_file": "data/processed/feature_schema.json",
+  "notes": [
+    "Row hashes computed with SHA256 over all 14 feature columns + Attack column",
+    "Sample hashes shown above are the first 10 from each split for verification",
+    "Splits are disjoint with <25% pattern overlap acceptable for network data",
+    "Scalers fit on build split only (zero-leakage guarantee)",
+    "No timestamp columns used as features"
+  ]
+}

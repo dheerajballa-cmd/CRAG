@@ -1,0 +1,91 @@
+{
+  "version": "1.0",
+  "feature_groups": {
+    "identifiers": [
+      "IPV4_SRC_ADDR",
+      "IPV4_DST_ADDR",
+      "L4_DST_PORT",
+      "PROTOCOL"
+    ],
+    "volume": [
+      "IN_BYTES",
+      "OUT_BYTES",
+      "IN_PKTS",
+      "OUT_PKTS"
+    ],
+    "timing": [
+      "FLOW_DURATION_MILLISECONDS",
+      "SRC_TO_DST_IAT_AVG",
+      "DST_TO_SRC_IAT_AVG"
+    ],
+    "throughput": [
+      "SRC_TO_DST_AVG_THROUGHPUT",
+      "DST_TO_SRC_AVG_THROUGHPUT"
+    ],
+    "tcp_flags": [
+      "TCP_FLAGS"
+    ]
+  },
+  "numeric_features": {
+    "volume_timing_throughput": [
+      "IN_BYTES",
+      "OUT_BYTES",
+      "IN_PKTS",
+      "OUT_PKTS",
+      "FLOW_DURATION_MILLISECONDS",
+      "SRC_TO_DST_IAT_AVG",
+      "DST_TO_SRC_IAT_AVG",
+      "SRC_TO_DST_AVG_THROUGHPUT",
+      "DST_TO_SRC_AVG_THROUGHPUT"
+    ],
+    "transform": "log1p + z-score (fitted on build split only)",
+    "dimension": 9
+  },
+  "protocol_one_hot": {
+    "categories": [
+      "TCP",
+      "UDP",
+      "ICMP",
+      "OTHER"
+    ],
+    "dimension": 4
+  },
+  "port_features": {
+    "service_ports": [
+      21,
+      22,
+      23,
+      53,
+      80,
+      443,
+      1883,
+      8080
+    ],
+    "range_buckets": [
+      "low (1-1023)",
+      "registered (1024-49151)",
+      "dynamic (49152-65535)"
+    ],
+    "dimension": 11
+  },
+  "tcp_flags": {
+    "bits": [
+      "FIN",
+      "SYN",
+      "RST",
+      "PSH",
+      "ACK",
+      "URG",
+      "ECE",
+      "CWR"
+    ],
+    "dimension": 8
+  },
+  "ip_octets_optional": {
+    "note": "Only for E0b IP leakage test",
+    "dimension": 8,
+    "encoding": "normalized to [0, 1]"
+  },
+  "total_dimension_no_ips": 32,
+  "total_dimension_with_ips": 40
+}

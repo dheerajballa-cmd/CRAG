@@ -1,0 +1,464 @@
+# CRAG-MAIDS .gitignore
+# IoT Intrusion Detection with Corrective RAG
+
+# ============================================================================
+# CRITICAL: Never commit these files (security & privacy)
+# ============================================================================
+
+# API Keys & Secrets
+.env
+.env.local
+.env.*.local
+*.key
+*_secret.json
+credentials.json
+secrets.yaml
+
+# LLM Response Cache (contains API responses)
+runs/llm_cache.db
+runs/llm_cache.db-journal
+*.db
+*.db-journal
+
+# Cost logs (may contain API usage details)
+runs/cost_log.csv
+
+# ============================================================================
+# Data Files (too large for git, regenerable)
+# ============================================================================
+
+# Raw datasets (download from Hugging Face or UQ RDM)
+data/raw/
+data/raw/*
+*.csv
+!data/raw/.gitkeep
+
+# NetFlow dataset directories (from UQ RDM downloads)
+*_NFV3DATA-*/
+02934b58528a226b_NFV3DATA-A11964_A11964/
+d509c9db7490cf92_NFV3DATA-A11964_A11964/
+
+# Processed data splits (regenerate with scripts/make_splits.py)
+data/splits/*.parquet
+data/splits/*.json
+!data/splits/.gitkeep
+
+# Processed features & scalers (regenerate from splits)
+data/processed/*.joblib
+data/processed/*.pkl
+data/processed/*.npy
+!data/processed/.gitkeep
+
+# ============================================================================
+# Model Artifacts & Run Outputs
+# ============================================================================
+
+# Experience Libraries (rebuild with scripts/build_library*.py)
+runs/library_*/
+runs/library_*/*.jsonl
+runs/library_*/*.faiss
+runs/library_*/*.npy
+
+# Experiment runs (regenerate by running experiments)
+runs/e0a_*/
+runs/e0b_*/
+runs/e1_*/
+runs/e1s_*/
+runs/e2_*/
+runs/e3_*/
+runs/e4_*/
+runs/e5_*/
+runs/e6_*/
+runs/e7_*/
+runs/e0a_zeroshot_*/
+
+# Trained ML models (retrain with scripts/run_baselines.py)
+*.joblib
+*.pkl
+*.h5
+*.pth
+*.pt
+*.ckpt
+
+# FAISS indexes
+*.faiss
+*.index
+
+# ============================================================================
+# Python
+# ============================================================================
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+.virtualenv/
+
+# Distribution / packaging
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+test-results/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb_checkpoints/
+notebooks/.ipynb_checkpoints/
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# pipenv
+Pipfile.lock
+
+# poetry
+poetry.lock
+
+# PEP 582
+__pypackages__/
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# pytype static type analyzer
+.pytype/
+
+# Cython debug symbols
+cython_debug/
+
+# ============================================================================
+# IDEs & Editors
+# ============================================================================
+
+# VSCode
+.vscode/
+*.code-workspace
+.history/
+
+# PyCharm
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+[._]*.s[a-v][a-z]
+[._]*.sw[a-p]
+[._]s[a-rt-v][a-z]
+[._]ss[a-gi-z]
+[._]sw[a-p]
+Session.vim
+.netrwhist
+*~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# ============================================================================
+# Operating Systems
+# ============================================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ============================================================================
+# Logs & Temporary Files
+# ============================================================================
+
+# Log files
+*.log
+logs/
+*.log.*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
+*.old
+*.orig
+*.rej
+*~
+temp/
+tmp/
+
+# ============================================================================
+# Testing & Development
+# ============================================================================
+
+# Test scripts (not part of test suite)
+test_*.py
+!tests/test_*.py
+
+# Development/debugging scripts
+debug_*.py
+scratch_*.py
+temp_*.py
+
+# Large result files
+runs/*.png
+runs/*.jpg
+runs/*.pdf
+runs/confusion_matrices/
+runs/ablation_ladder.png
+runs/learning_curve_*.png
+runs/retrieval_comparison.png
+
+# Large reports (commit summary reports only, not full outputs)
+runs/RESULTS_TABLE.csv
+runs/MCNEMAR_TESTS.csv
+runs/error_samples_*.csv
+
+# Compressed archives
+*.zip
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+*.7z
+*.rar
+
+# Profiling data
+*.prof
+*.lprof
+*.pstats
+
+# Memory dumps
+*.hprof
+*.dump
+
+# ============================================================================
+# Keep These Files (exceptions)
+# ============================================================================
+
+# Keep .gitkeep files to preserve directory structure
+!.gitkeep
+!**/.gitkeep
+
+# Keep example configs (not actual secrets)
+!configs/*.yaml
+!configs/*.json
+!configs/example.env
+
+# Keep README files
+!data/README*.md
+!runs/README.md
+!notebooks/README.md
+
+# Keep small reference files and completion reports
+!runs/BASELINES_REPORT.md
+!runs/E1_REPORT.md
+!runs/LIBRARY_REPORT.md
+!runs/RETRIEVAL_REPORT.md
+!runs/CRAG_REPORT.md
+!runs/ROBUSTNESS_REPORT.md
+!runs/EVALUATION_REPORT.md
+!runs/ZEROSHOT_REPORT.md
+!runs/PHASE_*_COMPLETION.md
+
+# Exclude progress and intermediate reports
+runs/PHASE_*_PROGRESS.md
+runs/PHASE_*_TASKS_*.md
+
+# Keep test fixtures (small sample data)
+!tests/fixtures/
+!tests/fixtures/*.json
+!tests/fixtures/*.csv
+
+# Keep documentation images
+!docs/images/
+!docs/images/*.png
+!docs/images/*.jpg
+
+# Keep project documentation
+!*.md
+!GIT_GUIDE.md
+!PRESENTATION_CHECKLIST.md
+!demo_presentation.ps1
+
+# ============================================================================
+# Git Configuration
+# ============================================================================
+
+# Git attributes
+.gitattributes
+
+# ============================================================================
+# CI/CD
+# ============================================================================
+
+# GitHub Actions
+.github/workflows/*.log
+
+# CircleCI
+.circleci/
+
+# Travis CI
+.travis.yml
+
+# ============================================================================
+# Documentation Build Artifacts
+# ============================================================================
+
+# Sphinx documentation
+docs/_build/
+docs/_static/
+docs/_templates/
+
+# ============================================================================
+# Package managers
+# ============================================================================
+
+# npm
+node_modules/
+npm-debug.log
+yarn-error.log
+package-lock.json
+yarn.lock
+
+# ============================================================================
+# Miscellaneous
+# ============================================================================
+
+# Local configuration overrides
+local_config.yaml
+local_settings.py
+
+# Backup files
+*.backup
+*.bak
+
+# Output files from scripts
+output/
+results/
+
+# Large binary files
+*.bin
+*.dat
+
+# Compressed model files
+*.tar
+*.tgz
+
+# ============================================================================
+# End of .gitignore
+# ============================================================================
